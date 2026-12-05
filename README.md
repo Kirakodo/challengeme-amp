@@ -58,7 +58,7 @@ ChallengeMe → Admin → KI-Prüfung → **„Neue Beweise von der KI vorsortie
 - Neue Version (auch neue Einrichtung): **Update**, dann **Start**. Instanz nie neu anlegen.
 - Konsole: `status` zeigt den Stand, `stop` beendet.
 - Hinweise der KI bearbeiten: ChallengeMe → Admin → **Prüfen** (zusammen mit Meldungen und Einsprüchen).
-- Fehler: ChallengeMe → Admin → KI-Prüfung → Ergebnisse → **Fehler**.
+- Fehler: ChallengeMe → Admin → KI-Prüfung → **Fehlgeschlagene Prüfungen** → „Nochmal prüfen“ (erscheint nur, wenn es Fehler gibt).
 
 ## Hinweise
 - Läuft auf Linux und Windows (x86_64). Linux braucht `tar` mit xz und `wget` oder `curl`, ist fast immer da. Auch ARM (aarch64) geht unter Linux.
