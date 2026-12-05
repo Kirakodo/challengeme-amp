@@ -1,0 +1,56 @@
+[
+    {
+        "DisplayName":"ChallengeMe-Adresse",
+        "Category":"ChallengeMe",
+        "Description":"Adresse der ChallengeMe-Seite, z. B. https://challengeme.devsven.de",
+        "Keywords":"url,adresse,challengeme",
+        "FieldName":"CmUrl",
+        "InputType":"text",
+        "IsFlagArgument":false,
+        "ParamFieldName":"CmUrl",
+        "IncludeInCommandLine":false,
+        "DefaultValue":"https://challengeme.devsven.de",
+        "EnumValues":{}
+    },
+    {
+        "DisplayName":"Pruefdienst-Schluessel",
+        "Category":"ChallengeMe",
+        "Description":"Schluessel aus ChallengeMe: Admin -> KI-Pruefung -> Schluessel erzeugen (faengt mit cmw_ an)",
+        "Keywords":"token,schluessel,key",
+        "FieldName":"CmToken",
+        "InputType":"password",
+        "IsFlagArgument":false,
+        "ParamFieldName":"CmToken",
+        "IncludeInCommandLine":false,
+        "DefaultValue":"",
+        "EnumValues":{}
+    },
+    {
+        "DisplayName":"Java-Version",
+        "Category":"Java",
+        "Description":"Java-Version, die beim Update geladen wird (mindestens 17). Nach Aenderung Update druecken.",
+        "Keywords":"java,version",
+        "FieldName":"JavaVersion",
+        "InputType":"number",
+        "MinValue":"17",
+        "IsFlagArgument":false,
+        "ParamFieldName":"JavaVersion",
+        "IncludeInCommandLine":false,
+        "DefaultValue":"25",
+        "EnumValues":{}
+    },
+    {
+        "DisplayName":"Maximaler Speicher",
+        "Category":"Java",
+        "Description":"Arbeitsspeicher fuer den Pruefdienst",
+        "Keywords":"memory,speicher,ram",
+        "FieldName":"MaxMemory",
+        "InputType":"number",
+        "IsFlagArgument":false,
+        "ParamFieldName":"MaxMemory",
+        "IncludeInCommandLine":false,
+        "DefaultValue":"512",
+        "Suffix":"MB",
+        "EnumValues":{}
+    }
+]

@@ -1,0 +1,119 @@
+[
+    {
+        "UpdateStageName":"Pruefdienst laden",
+        "UpdateSourcePlatform":"All",
+        "UpdateSource":"FetchURL",
+        "UpdateSourceData":"{{CmUrl}}/api/worker/download/challengeme-pruefer.jar",
+        "UpdateSourceTarget":"{{$FullRootDir}}",
+        "OverwriteExistingFiles":true
+    },
+    {
+        "UpdateStageName":"Java laden",
+        "UpdateSourcePlatform":"Windows",
+        "UpdateSource":"FetchURL",
+        "UpdateSourceData":"https://download.oracle.com/java/{{JavaVersion}}/latest/jdk-{{JavaVersion}}_windows-x64_bin.zip",
+        "UpdateSourceTarget":"{{$FullRootDir}}",
+        "UnzipUpdateSource":true,
+        "OverwriteExistingFiles":true,
+        "DeleteAfterExtract":true
+    },
+    {
+        "UpdateStageName":"Altes Java entfernen",
+        "UpdateSourcePlatform":"Windows",
+        "UpdateSource":"Executable",
+        "UpdateSourceData":"cmd.exe",
+        "UpdateSourceArgs":"/C IF EXIST .\\pruefer\\java RD /S /Q .\\pruefer\\java"
+    },
+    {
+        "UpdateStageName":"Java laden",
+        "UpdateSourcePlatform":"Linux",
+        "UpdateSource":"FetchURL",
+        "UpdateSourceData":"https://download.oracle.com/java/{{JavaVersion}}/latest/jdk-{{JavaVersion}}_linux-x64_bin.tar.gz",
+        "UpdateSourceTarget":"{{$FullRootDir}}",
+        "UnzipUpdateSource":true,
+        "OverwriteExistingFiles":true,
+        "DeleteAfterExtract":true
+    },
+    {
+        "UpdateStageName":"Kurz warten",
+        "UpdateSourcePlatform":"Windows",
+        "UpdateSource":"Pause",
+        "UpdateSourceArgs":"1"
+    },
+    {
+        "UpdateStageName":"Java-Ordner umbenennen",
+        "UpdateSourcePlatform":"Windows",
+        "UpdateSource":"Executable",
+        "UpdateSourceData":"cmd.exe",
+        "UpdateSourceArgs":"/C move .\\pruefer\\jdk* .\\pruefer\\java"
+    },
+    {
+        "UpdateStageName":"Java-Ordner umbenennen",
+        "UpdateSourcePlatform":"Linux",
+        "UpdateSource":"Executable",
+        "UpdateSourceData":"/bin/bash",
+        "UpdateSourceArgs":"-c 'rm -rf ./pruefer/java ; mv ./pruefer/jdk* ./pruefer/java'"
+    },
+    {
+        "UpdateStageName":"ffmpeg laden",
+        "UpdateSourcePlatform":"Windows",
+        "UpdateSource":"FetchURL",
+        "UpdateSourceData":"https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip",
+        "UpdateSourceTarget":"{{$FullRootDir}}",
+        "UnzipUpdateSource":true,
+        "OverwriteExistingFiles":true,
+        "DeleteAfterExtract":true,
+        "SkipOnFailure":true
+    },
+    {
+        "UpdateStageName":"ffmpeg-Ordner umbenennen",
+        "UpdateSourcePlatform":"Windows",
+        "UpdateSource":"Executable",
+        "UpdateSourceData":"cmd.exe",
+        "UpdateSourceArgs":"/C (IF EXIST .\\pruefer\\ffmpeg RD /S /Q .\\pruefer\\ffmpeg) & move .\\pruefer\\ffmpeg-master-* .\\pruefer\\ffmpeg",
+        "SkipOnFailure":true
+    },
+    {
+        "UpdateStageName":"ffmpeg laden",
+        "UpdateSourcePlatform":"Linux",
+        "UpdateSource":"FetchURL",
+        "UpdateSourceData":"https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz",
+        "UpdateSourceTarget":"{{$FullRootDir}}",
+        "OverwriteExistingFiles":true,
+        "SkipOnFailure":true
+    },
+    {
+        "UpdateStageName":"ffmpeg entpacken",
+        "UpdateSourcePlatform":"Linux",
+        "UpdateSource":"Executable",
+        "UpdateSourceData":"/bin/bash",
+        "UpdateSourceArgs":"-c 'cd ./pruefer && rm -rf ffmpeg ffmpeg-master-latest-linux64-gpl && tar -xJf ffmpeg-master-latest-linux64-gpl.tar.xz && mv ffmpeg-master-latest-linux64-gpl ffmpeg && rm -f ffmpeg-master-latest-linux64-gpl.tar.xz'",
+        "SkipOnFailure":true
+    },
+    {
+        "UpdateStageName":"Kurz warten",
+        "UpdateSourcePlatform":"All",
+        "UpdateSource":"Pause",
+        "UpdateSourceArgs":"2"
+    },
+    {
+        "UpdateStageName":"Java ausfuehrbar machen",
+        "UpdateSourcePlatform":"Linux",
+        "UpdateSource":"SetExecutableFlag",
+        "UpdateSourceArgs":"{{$FullBaseDir}}java/bin/java"
+    },
+    {
+        "UpdateStageName":"ffmpeg ausfuehrbar machen",
+        "UpdateSourcePlatform":"Linux",
+        "UpdateSource":"SetExecutableFlag",
+        "UpdateSourceArgs":"{{$FullBaseDir}}ffmpeg/bin/ffmpeg",
+        "SkipOnFailure":true
+    },
+    {
+        "UpdateStageName":"ffprobe ausfuehrbar machen",
+        "UpdateSourcePlatform":"Linux",
+        "UpdateSource":"SetExecutableFlag",
+        "UpdateSourceArgs":"{{$FullBaseDir}}ffmpeg/bin/ffprobe",
+        "SkipOnFailure":true
+    }
+]

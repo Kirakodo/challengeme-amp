@@ -1,1 +1,64 @@
-# challengeme-amp
+# ChallengeMe Prüfdienst – Vorlage für CubeCoders AMP
+
+AMP-Vorlage (Modul „Generic“) für den **ChallengeMe-Prüfdienst**.
+
+Der Prüfdienst:
+- holt neue Beweise von [ChallengeMe](https://challengeme.devsven.de) ab,
+- macht Videos mit **ffmpeg** kleiner (max. 720p, 30 Sek.) und löscht **Ortsdaten** und andere Metadaten,
+- lässt eine **KI vorsortieren**: „passt wahrscheinlich“, „Zweifel“ oder „Verstoß?“. Die KI entscheidet nichts, das machen weiter Menschen.
+
+Die KI (Claude, ChatGPT, Gemini oder eigener Server wie Ollama) stellt man im ChallengeMe-Admin unter **KI-Prüfung** ein.
+In diesem Repo liegen **keine Zugangsdaten**. Schlüssel kommen nur in AMP bzw. in den ChallengeMe-Admin.
+
+## Dateien
+
+| Datei | Inhalt |
+|---|---|
+| `manifest.json` | Kennzeichnet das Repo als AMP-Vorlagen-Sammlung (Präfix „ChallengeMe“) |
+| `challengeme-pruefer.kvp` | Programm, Startbefehl, Konsole, Bereit-Meldung |
+| `challengeme-prueferconfig.json` | Einstellungen in AMP: Adresse, Prüfdienst-Schlüssel, Java-Version, Speicher |
+| `challengeme-prueferupdates.json` | Was „Update“ lädt: Prüfdienst, Java, ffmpeg |
+
+Beim **Update** lädt AMP selbst:
+- den Prüfdienst von `<ChallengeMe-Adresse>/api/worker/download/challengeme-pruefer.jar`,
+- Java (Oracle JDK, Standard 25),
+- ffmpeg ([BtbN FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds), Windows und Linux).
+
+## Einrichten
+
+### 1. Vorlage in AMP holen
+1. AMP öffnen (Hauptseite mit den Instanzen).
+2. **Configuration** (Zahnrad) → **Instance Deployment**.
+3. Bei **Configuration Repositories** → **Add** → `Kirakodo/challengeme-amp:main`.
+4. **Fetch** klicken. Danach Browser neu laden (F5).
+
+### 2. Instanz anlegen
+1. **Instances** → **Create Instance**.
+2. Application: **ChallengeMe Pruefdienst**.
+3. Name z. B. `ChallengeMe-KI` → **Create Instance**.
+
+### 3. In ChallengeMe einstellen
+1. ChallengeMe → Admin → **KI-Prüfung**.
+2. KI-Anbieter wählen, API-Schlüssel eintragen → **Speichern** → **Verbindung testen**.
+3. Bei „Prüfdienst (AMP)“ → **Schlüssel erzeugen** → kopieren (wird nur einmal gezeigt).
+
+### 4. In AMP eintragen und starten
+1. Instanz öffnen → **Configuration** → **ChallengeMe**.
+2. **ChallengeMe-Adresse**: `https://challengeme.devsven.de`
+3. **Pruefdienst-Schluessel**: den Schlüssel (`cmw_…`).
+4. **Update** klicken (1–3 Minuten).
+5. **Start** klicken. In der Konsole steht dann `ffmpeg gefunden` und `Pruefdienst bereit`.
+
+### 5. Einschalten
+ChallengeMe → Admin → KI-Prüfung → **„Neue Beweise von der KI vorsortieren lassen“** an.
+
+## Bedienung
+- Neue Version: **Update**, dann **Start**.
+- Konsole: `status` zeigt den Stand, `stop` beendet.
+- Fehler: ChallengeMe → Admin → KI-Prüfung → Ergebnisse → **Fehler**.
+
+## Hinweise
+- Läuft auf Linux und Windows (x86_64). Linux braucht `tar` mit xz (für ffmpeg), ist fast immer da.
+- Kein offener Port nötig: Der Prüfdienst verbindet sich nur nach außen (ChallengeMe und KI-Anbieter).
+- Mit Ollama auf demselben Server: im Admin „Eigener Server“ wählen, Adresse `http://localhost:11434/v1`, Modell mit Bildverständnis (z. B. `llava`, `qwen2.5vl`, `gemma3`).
+- Quellcode des Prüfdienstes: im privaten ChallengeMe-Repo unter `worker/`.
