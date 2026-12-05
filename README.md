@@ -5,7 +5,8 @@ AMP-Vorlage (Modul „Generic“) für den **ChallengeMe-Prüfdienst**.
 Der Prüfdienst:
 - holt neue Beweise von [ChallengeMe](https://challengeme.devsven.de) ab,
 - macht Videos mit **ffmpeg** kleiner (max. 720p, 30 Sek.) und löscht **Ortsdaten** und andere Metadaten,
-- lässt eine **KI vorsortieren**: „passt wahrscheinlich“, „Zweifel“ oder „Verstoß?“. Die KI entscheidet nichts, das machen weiter Menschen.
+- lässt eine **KI vorsortieren**: „passt wahrscheinlich“, „Zweifel“ oder „Verstoß?“. Die KI prüft auch, ob der Beweis zur Challenge passt und wirklich etwas beweist. Sie entscheidet nichts, das machen weiter Menschen (ChallengeMe-Admin → **Prüfen**),
+- baut beim Teilen eines Video-Beweises ein **Hochformat-Video** (1080×1920) mit Logo und Banner für TikTok, Reels und Shorts (ab Prüfdienst 1.1.0).
 
 Die KI (Claude, ChatGPT, Gemini oder eigener Server wie Ollama) stellt man im ChallengeMe-Admin unter **KI-Prüfung** ein.
 In diesem Repo liegen **keine Zugangsdaten**. Schlüssel kommen nur in AMP bzw. in den ChallengeMe-Admin.
@@ -19,10 +20,11 @@ In diesem Repo liegen **keine Zugangsdaten**. Schlüssel kommen nur in AMP bzw. 
 | `challengeme-prueferconfig.json` | Einstellungen in AMP: Adresse, Prüfdienst-Schlüssel, Java-Version, Speicher |
 | `challengeme-prueferupdates.json` | Was „Update“ lädt: Prüfdienst, Java, ffmpeg |
 
-Beim **Update** lädt AMP selbst:
+Beim **Update** lädt AMP:
 - den Prüfdienst von `<ChallengeMe-Adresse>/api/worker/download/challengeme-pruefer.jar`,
-- Java (Oracle JDK, Standard 25),
-- ffmpeg ([BtbN FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds), Windows und Linux).
+- ein Einrichtungs-Skript von `<ChallengeMe-Adresse>/api/worker/setup/linux` bzw. `/windows`. Das lädt Java (Oracle JDK, Standard 25) und ffmpeg ([BtbN FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds)), nur wenn sie fehlen oder die Java-Version geändert wurde.
+
+Dadurch bleibt diese Vorlage gleich. Änderungen kommen über ChallengeMe, in AMP reicht **Update**. Die Instanz muss nicht neu angelegt werden.
 
 ## Einrichten
 
@@ -53,12 +55,13 @@ Beim **Update** lädt AMP selbst:
 ChallengeMe → Admin → KI-Prüfung → **„Neue Beweise von der KI vorsortieren lassen“** an.
 
 ## Bedienung
-- Neue Version: **Update**, dann **Start**.
+- Neue Version (auch neue Einrichtung): **Update**, dann **Start**. Instanz nie neu anlegen.
 - Konsole: `status` zeigt den Stand, `stop` beendet.
+- Hinweise der KI bearbeiten: ChallengeMe → Admin → **Prüfen** (zusammen mit Meldungen und Einsprüchen).
 - Fehler: ChallengeMe → Admin → KI-Prüfung → Ergebnisse → **Fehler**.
 
 ## Hinweise
-- Läuft auf Linux und Windows (x86_64). Linux braucht `tar` mit xz (für ffmpeg), ist fast immer da.
+- Läuft auf Linux und Windows (x86_64). Linux braucht `tar` mit xz und `wget` oder `curl`, ist fast immer da. Auch ARM (aarch64) geht unter Linux.
 - Kein offener Port nötig: Der Prüfdienst verbindet sich nur nach außen (ChallengeMe und KI-Anbieter).
 - Mit Ollama auf demselben Server: im Admin „Eigener Server“ wählen, Adresse `http://localhost:11434/v1`, Modell mit Bildverständnis (z. B. `llava`, `qwen2.5vl`, `gemma3`).
 - Quellcode des Prüfdienstes: im privaten ChallengeMe-Repo unter `worker/`.
