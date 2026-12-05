@@ -53,7 +53,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c 'rm -rf ./pruefer/java ; mv ./pruefer/jdk* ./pruefer/java'"
+        "UpdateSourceArgs": "-c \"cd pruefer && rm -rf java && mv jdk-* java && chmod +x java/bin/java\""
     },
     {
         "UpdateStageName": "ffmpeg laden",
@@ -88,7 +88,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c 'cd ./pruefer && rm -rf ffmpeg ffmpeg-master-latest-linux64-gpl && tar -xJf ffmpeg-master-latest-linux64-gpl.tar.xz && mv ffmpeg-master-latest-linux64-gpl ffmpeg && rm -f ffmpeg-master-latest-linux64-gpl.tar.xz'",
+        "UpdateSourceArgs": "-c \"cd pruefer && rm -rf ffmpeg ffmpeg-master-latest-linux64-gpl && tar -xJf ffmpeg-master-latest-linux64-gpl.tar.xz && mv ffmpeg-master-latest-linux64-gpl ffmpeg && rm -f ffmpeg-master-latest-linux64-gpl.tar.xz && chmod +x ffmpeg/bin/ffmpeg ffmpeg/bin/ffprobe\"",
         "SkipOnFailure": true
     },
     {
