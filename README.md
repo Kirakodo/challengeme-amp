@@ -57,6 +57,11 @@ ChallengeMe → Admin → KI-Prüfung → **„Neue Beweise von der KI vorsortie
 ## Bedienung
 - Neue Version (auch neue Einrichtung): **Update**, dann **Start**. Instanz nie neu anlegen.
 - Konsole: `status` zeigt den Stand (Version, KI, Verbindungen, Zähler), `stop` beendet.
+- **Kick/Ban** (ab Prüfdienst 1.5.0, Vorlage ConfigVersion 4): In der Spielerliste rechts auf einen Eintrag klicken → Kick oder Ban. Oder in der Konsole `kick NAME`, `ban NAME`, `entbannen NAME`.
+  - Beweis/Challenge/Teilen-Video: Kick = abbrechen, kommt später nochmal dran. Ban = überspringen, das Team prüft von Hand (Admin → Prüfen).
+  - KI: Kick = neu verbinden. Ban = KI-Prüfung hier aus, bis `entbannen KI`.
+  - ChallengeMe: Kick = Verbindung neu aufbauen. Ban = Prüfdienst pausiert, bis `entbannen ChallengeMe`.
+  - Bans gelten bis zum Neustart des Prüfdienstes.
 - Konsole zeigt jeden Schritt: Verbinden, neue Einstellungen aus dem Admin, Foto/Video laden, ffmpeg, KI fragen (mit Dauer), Ergebnis. Ohne Aufträge alle 10 Min. eine kurze Zeile „Warte auf neue Beweise …“ mit Zählern.
 - AMP-Anzeige **Spieler** (ab Prüfdienst 1.2.0): zeigt, was gerade verbunden ist bzw. läuft, z. B. `ChallengeMe`, `KI gemini`, `Beweis 123`, `Teilen-Video 12-1-de`. Bestehende Instanz: einmal **Update**, dann die Instanz einmal ganz neu starten (Stop/Start der Instanz). Nicht neu anlegen.
 - Hinweise der KI bearbeiten: ChallengeMe → Admin → **Prüfen** (zusammen mit Meldungen und Einsprüchen).
